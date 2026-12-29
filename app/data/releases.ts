@@ -21,10 +21,30 @@ export type Release = {
 export const RELEASES: Release[] = [
   {
     product: "Sarthi Launcher",
+    version: "1.3.2",
+    tag: "v1.3.2-preview",
+    date: "29 Dec 2026",
+    channel: "Latest Preview",
+    size: "0.92 MiB",
+    minAndroid: "Android 8.0+",
+    file: "/downloads/Sarthi-1.3.2-preview.apk",
+    fileName: "Sarthi-1.3.2-preview.apk",
+    sha256: "3D7475E7C3DFCEFA5E049DD102FC7EE1E8D429A1D3A57E118625D95E3B7AD422",
+    summary:
+      "Replaces the assistant-style launcher icon with a clear car and route mark.",
+    changes: [
+      "New adaptive app icon for the Sarthi car launcher.",
+      "Keeps the in-launcher App updates screen for Sarthi and Music Hub.",
+      "Updates remain verified by the hosted version, size and SHA-256 manifest.",
+    ],
+    available: true,
+  },
+  {
+    product: "Sarthi Launcher",
     version: "1.3.1",
     tag: "v1.3.1-preview",
     date: "29 Dec 2026",
-    channel: "Latest Preview",
+    channel: "Archive",
     size: "1.06 MiB",
     minAndroid: "Android 8.0+",
     file: "/downloads/Sarthi-1.3.1-preview.apk",
