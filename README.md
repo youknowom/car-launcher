@@ -1,25 +1,21 @@
 # Sarthi download website
 
-This is the separate Next.js website for installing and updating Sarthi on aftermarket Android car displays. The Android launcher remains in the `car-os` repository.
+Separate Next.js website for the Android car launcher in `car-os`.
 
-## Local development
+## Run and build
 
 ```powershell
 npm install
 npm run dev
-```
-
-For a production build:
-
-```powershell
 npm run build
-npm start
 ```
 
 ## Vercel
 
-Import `youknowom/car-launcher` in Vercel, keep the project root at the repository root, and use the detected Next.js settings. Vercel will build the site and deploy new commits from the selected production branch.
+Import `youknowom/car-launcher` and keep the repository root as the Vercel project root. Vercel detects Next.js and redeploys commits from the selected production branch.
 
-## Android releases
+## APK updates
 
-The site links to GitHub Releases in this repository. The launcher’s in-app updater checks the same release feed. Each launcher release must use a `v<version>` tag and attach a signed `CarHome-<version>.apk`. Use the same Android signing key for every release. Music Hub is a separate optional APK.
+The direct download card in `app/page.tsx` points to `public/downloads/Sarthi-1.3.0-preview.apk` and displays its version, build date, size and SHA-256. Replace that file and update the `release` object for each website download.
+
+The current APK is debug-signed. The launcher’s in-app updater checks GitHub Releases and expects a signed `CarHome-<version>.apk` on a `v<version>` tag. Use the same signing key for every launcher update. The optional Music Hub is a separate APK.
