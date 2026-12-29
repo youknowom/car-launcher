@@ -21,10 +21,30 @@ export type Release = {
 export const RELEASES: Release[] = [
   {
     product: "Sarthi Launcher",
+    version: "1.3.4",
+    tag: "v1.3.4-preview",
+    date: "29 Dec 2026",
+    channel: "Latest Preview",
+    size: "1.10 MiB",
+    minAndroid: "Android 8.0+",
+    file: "/downloads/Sarthi-1.3.4-preview.apk",
+    fileName: "Sarthi-1.3.4-preview.apk",
+    sha256: "47AE3DD1D91BDDE5474BC4E2BF8EB64B59EF5241275680665C4E339BD3AC1CE6",
+    summary:
+      "Renames the companion app to Music throughout Sarthi Launcher and its update page.",
+    changes: [
+      "Settings and Sarthi voice now call the companion app Music.",
+      "Music app and package ID remain compatible with existing installs.",
+      "The selected purple S-road launcher icon is retained.",
+    ],
+    available: true,
+  },
+  {
+    product: "Sarthi Launcher",
     version: "1.3.3",
     tag: "v1.3.3-preview",
     date: "29 Dec 2026",
-    channel: "Latest Preview",
+    channel: "Archive",
     size: "1.10 MiB",
     minAndroid: "Android 8.0+",
     file: "/downloads/Sarthi-1.3.3-preview.apk",
@@ -35,7 +55,7 @@ export const RELEASES: Release[] = [
     changes: [
       "Replaces the car silhouette with the selected S-road and glowing pin artwork.",
       "Updates adaptive and themed launcher icon variants to match.",
-      "Keeps the separate launcher and Music Hub options in App updates.",
+      "Keeps the separate launcher and Music options in App updates.",
     ],
     available: true,
   },
@@ -54,7 +74,7 @@ export const RELEASES: Release[] = [
       "Replaces the assistant-style launcher icon with a clear car and route mark.",
     changes: [
       "New adaptive app icon for the Sarthi car launcher.",
-      "Keeps the in-launcher App updates screen for Sarthi and Music Hub.",
+      "Keeps the in-launcher App updates screen for Sarthi and Music.",
       "Updates remain verified by the hosted version, size and SHA-256 manifest.",
     ],
     available: true,
@@ -71,16 +91,16 @@ export const RELEASES: Release[] = [
     fileName: "Sarthi-1.3.1-preview.apk",
     sha256: "9D4631290B5BABDECEFA481AB3198954856CE9D5265D357E92BB4EF2E50CDE9D",
     summary:
-      "Adds an in-launcher Updates screen for checking Sarthi Launcher and installing or updating Music Hub.",
+      "Adds an in-launcher Updates screen for checking Sarthi Launcher and installing or updating Music.",
     changes: [
-      "Settings now has separate launcher and Music Hub update actions.",
+      "Settings now has separate launcher and Music update actions.",
       "Downloads are checked against a hosted version, size and SHA-256 manifest.",
       "Android still asks you to confirm each app installation.",
     ],
     available: true,
   },
   {
-    product: "Music Hub",
+    product: "Music",
     version: "1.1.0",
     tag: "music-v1.1.0-preview",
     date: "29 Dec 2026",
@@ -91,7 +111,7 @@ export const RELEASES: Release[] = [
     fileName: "Sarthi-Music-1.1.0-preview.apk",
     sha256: "1894B049ED2DA71D1B604EFBD1C52B829BA24466722579B8071A5BC9F36F3270",
     summary:
-      "The separate Music Hub companion for local tracks and installed music services.",
+      "The separate Music companion for local tracks and installed music services.",
     changes: [
       "Install or update it from the Sarthi Launcher Updates screen.",
       "Works with local music and exposes playback controls to the launcher.",
@@ -116,7 +136,7 @@ export const RELEASES: Release[] = [
       "Two-page dashboard combining maps, Work/Home shortcuts, music controls, and a full-bleed car clock.",
       "Time-of-day scene cross-fade (Morning, Evening, Night) with ambient lighting synced behind widgets.",
       "Real GPS speed & trip stats driven by DriveService, with a Car animation toggle in Settings.",
-      "Slim left dock with dedicated Clock idle screen, Bluetooth, Music Hub hook, and All apps drawer.",
+      "Slim left dock with dedicated Clock idle screen, Bluetooth, Music hook, and All apps drawer.",
       "Optional Sarthi voice assistance and local wake word support on compatible head units.",
     ],
     available: true,
