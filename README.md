@@ -16,6 +16,6 @@ Import `youknowom/car-launcher` and keep the repository root as the Vercel proje
 
 ## APK updates
 
-The direct download card in `app/page.tsx` points to `public/downloads/Sarthi-1.3.0-preview.apk` and displays its version, build date, size and SHA-256. Replace that file and update the `release` object for each website download.
+The release ledger lists the Sarthi Launcher and Music Hub APKs. `public/updates/latest.json` is the small manifest read by Settings → App updates in the launcher. Keep each version code, file size and SHA-256 in that manifest aligned with its APK and the matching entry in `app/data/releases.ts`.
 
-The current APK is debug-signed. The launcher’s in-app updater checks GitHub Releases and expects a signed `CarHome-<version>.apk` on a `v<version>` tag. Use the same signing key for every launcher update. The optional Music Hub is a separate APK.
+Both current APKs are debug-signed previews. Android only accepts updates signed with the same key as the installed app. Builds made on another computer need the same signing key, or Android will reject them. Android also asks the driver to confirm each install.

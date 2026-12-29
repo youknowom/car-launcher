@@ -289,7 +289,7 @@ export default function Home() {
 
               <div className="release-body">
                 <h3>
-                  <span>Sarthi v{rel.version}</span>
+                  <span>{rel.product} v{rel.version}</span>
                   <span className="release-tag">{rel.tag}</span>
                 </h3>
                 <p className="release-summary">{rel.summary}</p>

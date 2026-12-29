@@ -1,4 +1,5 @@
 export type Release = {
+  product: string;
   version: string;
   tag: string;
   date: string;
@@ -19,10 +20,51 @@ export type Release = {
  */
 export const RELEASES: Release[] = [
   {
+    product: "Sarthi Launcher",
+    version: "1.3.1",
+    tag: "v1.3.1-preview",
+    date: "29 Dec 2026",
+    channel: "Latest Preview",
+    size: "1.06 MiB",
+    minAndroid: "Android 8.0+",
+    file: "/downloads/Sarthi-1.3.1-preview.apk",
+    fileName: "Sarthi-1.3.1-preview.apk",
+    sha256: "9D4631290B5BABDECEFA481AB3198954856CE9D5265D357E92BB4EF2E50CDE9D",
+    summary:
+      "Adds an in-launcher Updates screen for checking Sarthi Launcher and installing or updating Music Hub.",
+    changes: [
+      "Settings now has separate launcher and Music Hub update actions.",
+      "Downloads are checked against a hosted version, size and SHA-256 manifest.",
+      "Android still asks you to confirm each app installation.",
+    ],
+    available: true,
+  },
+  {
+    product: "Music Hub",
+    version: "1.1.0",
+    tag: "music-v1.1.0-preview",
+    date: "29 Dec 2026",
+    channel: "Latest Preview",
+    size: "0.14 MiB",
+    minAndroid: "Android 8.0+",
+    file: "/downloads/Sarthi-Music-1.1.0-preview.apk",
+    fileName: "Sarthi-Music-1.1.0-preview.apk",
+    sha256: "1894B049ED2DA71D1B604EFBD1C52B829BA24466722579B8071A5BC9F36F3270",
+    summary:
+      "The separate Music Hub companion for local tracks and installed music services.",
+    changes: [
+      "Install or update it from the Sarthi Launcher Updates screen.",
+      "Works with local music and exposes playback controls to the launcher.",
+      "Android asks before installation or update.",
+    ],
+    available: true,
+  },
+  {
+    product: "Sarthi Launcher",
     version: "1.3.0",
     tag: "v1.3.0-preview",
     date: "29 Dec 2026",
-    channel: "Latest Preview",
+    channel: "Archive",
     size: "0.95 MiB",
     minAndroid: "Android 8.0+",
     file: "/downloads/Sarthi-1.3.0-preview.apk",
