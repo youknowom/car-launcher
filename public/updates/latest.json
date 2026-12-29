@@ -1,11 +1,11 @@
 {
   "apps": {
     "carhome.launcher": {
-      "versionCode": 7,
-      "versionName": "1.3.2",
-      "file": "/downloads/Sarthi-1.3.2-preview.apk",
-      "sizeBytes": 964768,
-      "sha256": "3d7475e7c3dfcefa5e049dd102fc7ee1e8d429a1d3a57e118625d95e3b7ad422"
+      "versionCode": 8,
+      "versionName": "1.3.3",
+      "file": "/downloads/Sarthi-1.3.3-preview.apk",
+      "sizeBytes": 1156753,
+      "sha256": "579789745d54de1706808e21d9bf86d9c0e1aeb746932353170b3ce839187fa0"
     },
     "app.caros.music": {
       "versionCode": 2,
