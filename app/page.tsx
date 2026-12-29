@@ -145,7 +145,7 @@ const capabilities = [
   {
     n: "04",
     title: "Light on older head units",
-    text: "Engineered to stay under 1 MB with zero heavy frameworks, targeting smooth performance even on 1 GB RAM Android 8 displays.",
+    text: "The currently published Sarthi launcher APK is 1.08 MiB (1,127,729 bytes), with a lightweight interface for Android 8+ car displays.",
   },
 ];
 
@@ -235,8 +235,8 @@ export default function Home() {
           </div>
           <div className="spec-cell">
             <span className="spec-num">02 / FOOTPRINT</span>
-            <span className="spec-val">Under 1 MB</span>
-            <span className="spec-desc">Fast install, gentle on 1 GB RAM</span>
+            <span className="spec-val">1.08 MiB</span>
+            <span className="spec-desc">Current APK: 1,127,729 bytes</span>
           </div>
           <div className="spec-cell">
             <span className="spec-num">03 / ORIENTATION</span>
@@ -383,9 +383,11 @@ export default function Home() {
               APK to a USB drive and open it via the file manager.
             </p>
             <div className="car-tip">
-              <strong>Tip:</strong> All permissions — location for GPS speed and
-              weather, notification access for song names, and microphone for
-              voice — are completely optional.
+              <strong>Permissions:</strong> location powers GPS speed and
+              weather; notification access supports music, Maps ETA and call
+              alerts; the microphone enables wake detection and speech input.
+              They are optional. Android voice providers may use network
+              services depending on their settings.
             </div>
           </div>
 

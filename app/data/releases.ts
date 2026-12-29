@@ -21,10 +21,31 @@ export type Release = {
 export const RELEASES: Release[] = [
   {
     product: "Sarthi Launcher",
+    version: "1.3.5",
+    tag: "v1.3.5-preview",
+    date: "30 Dec 2026",
+    channel: "Latest Preview",
+    size: "1.08 MiB",
+    minAndroid: "Android 8.0+",
+    file: "/downloads/Sarthi-1.3.5-preview.apk",
+    fileName: "Sarthi-1.3.5-preview.apk",
+    sha256: "8C4DC66058AF0AA598A01278F4FE425F91DAE40AFCF4CC318FEDE9C39994D137",
+    summary:
+      "Makes music history honest, clarifies privacy details, and routes Sarthi navigation through the selected Maps app.",
+    changes: [
+      "Music shows an empty state until a track has actually been played.",
+      "Assistant navigation tries the selected Maps app, then falls back safely.",
+      "Removes saved trip distance and unused network-state permission.",
+      "Clarifies location, speech, notifications, and the published APK size.",
+    ],
+    available: true,
+  },
+  {
+    product: "Sarthi Launcher",
     version: "1.3.4",
     tag: "v1.3.4-preview",
     date: "29 Dec 2026",
-    channel: "Latest Preview",
+    channel: "Archive",
     size: "1.10 MiB",
     minAndroid: "Android 8.0+",
     file: "/downloads/Sarthi-1.3.4-preview.apk",
@@ -144,4 +165,4 @@ export const RELEASES: Release[] = [
 ];
 
 export const RELEASES_URL = "https://github.com/youknowom/car-launcher/releases";
-export const PRIVACY_URL = "https://github.com/youknowom/car-os/blob/main/PRIVACY.md";
+export const PRIVACY_URL = "https://github.com/youknowom/ios-car-launcher/blob/main/PRIVACY.md";
