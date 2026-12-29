@@ -1,82 +1,454 @@
-import Image from "next/image";
+import { CopyButton } from "./components/CopyButton";
+import { PRIVACY_URL, RELEASES, RELEASES_URL } from "./data/releases";
 
-const release = {
-  version: "1.3.0",
-  date: "29 December 2026",
-  size: "0.95 MiB",
-  file: "/downloads/Sarthi-1.3.0-preview.apk",
-  sha256: "084E0D30F25E2BFE7EF8108AD630100F06045B21D4FD1B43739AD5CC778E27EF",
-};
-const releases = "https://github.com/youknowom/car-launcher/releases";
+function Arrow({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+    >
+      <path
+        d="M3.5 10h12m-5-5 5 5-5 5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
-function Arrow() {
-  return <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+function DownloadIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+      <path
+        d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 function BrandMark() {
-  return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M9 33 17 7h6l8 26M13 24h14M15 17h10" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round"/><path d="M17 7h6" stroke="#728cff" strokeWidth="3" strokeLinecap="round"/></svg></span>;
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path
+          d="M7 26 13.5 6h5L25 26M10.5 19h11"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="16" cy="11.5" r="2" fill="#d95a2b" />
+      </svg>
+    </span>
+  );
 }
 
-const features = [
-  { n: "01", title: "Maps, close at hand", text: "Keep your saved places and map app within reach. Route ETA appears when Google Maps exposes it in a notification." },
-  { n: "02", title: "A focused drive screen", text: "Car clock, GPS speed and trip distance share one dashboard, with weather and shortcuts one swipe away." },
-  { n: "03", title: "Music without the clutter", text: "Control the player from home or add Music Hub as a separate companion for local tracks." },
-  { n: "04", title: "Sarthi, when you need it", text: "Use push-to-talk or train the optional local wake word. Speech recognition depends on Android services on your display." },
+/** Architectural gateway emblem inspired by monumental geometric minimalism — zero screenshots. */
+function GatewayArt() {
+  return (
+    <div className="gateway-panel" aria-hidden="true">
+      <svg className="gateway-svg" viewBox="0 0 460 470" fill="none">
+        <defs>
+          <radialGradient id="gwGlow" cx="50%" cy="62%" r="48%">
+            <stop offset="0%" stopColor="#d95a2b" stopOpacity="0.45" />
+            <stop offset="52%" stopColor="#2638d9" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#0c1024" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="archStroke" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#d95a2b" stopOpacity="0.18" />
+          </linearGradient>
+        </defs>
+
+        <rect width="460" height="470" fill="url(#gwGlow)" />
+
+        {/* Subtle horizon grid */}
+        <path
+          d="M0 340 H460 M0 375 H460 M0 415 H460"
+          stroke="#ffffff"
+          strokeOpacity="0.06"
+          strokeWidth="1"
+        />
+
+        {/* Concentric architectural arches */}
+        {[178, 146, 114, 82, 50].map((r, i) => (
+          <path
+            key={r}
+            d={`M ${230 - r} 340 V ${226} A ${r} ${r} 0 0 1 ${230 + r} 226 V 340`}
+            stroke="url(#archStroke)"
+            strokeOpacity={0.22 + i * 0.14}
+            strokeWidth={i === 4 ? 1.8 : 1.1}
+          />
+        ))}
+
+        {/* Radiant axis line */}
+        <path
+          d="M230 340 V 74"
+          stroke="#ffffff"
+          strokeOpacity="0.22"
+          strokeWidth="1"
+          strokeDasharray="3 6"
+        />
+
+        {/* Horizon sun node */}
+        <circle cx="230" cy="226" r="14" fill="#d95a2b" fillOpacity="0.28" />
+        <circle cx="230" cy="226" r="5" fill="#ff9e75" />
+
+        {/* Compass tick marks */}
+        <path
+          d="M230 38 V 52 M418 226 H404 M56 226 H42"
+          stroke="#ffffff"
+          strokeOpacity="0.28"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <div className="gateway-caption">
+        <div>
+          DISPLAY TARGET
+          <strong>1024 × 600 Landscape</strong>
+        </div>
+        <div>
+          RELEASE
+          <strong>v{RELEASES[0].version}</strong>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const capabilities = [
+  {
+    n: "01",
+    title: "Built for a glance",
+    text: "Generous touch targets, high-contrast typography, and calm spacing tuned for aftermarket Android displays — day or night.",
+  },
+  {
+    n: "02",
+    title: "Time-of-day presence",
+    text: "Morning, evening, and night ambient scenes cross-fade smoothly behind your widgets without distracting motion or visual noise.",
+  },
+  {
+    n: "03",
+    title: "Navigation & music together",
+    text: "Saved Work and Home shortcuts sit alongside media controls and a slim persistent dock so essentials are always one tap away.",
+  },
+  {
+    n: "04",
+    title: "Light on older head units",
+    text: "Engineered to stay under 1 MB with zero heavy frameworks, targeting smooth performance even on 1 GB RAM Android 8 displays.",
+  },
 ];
 
 export default function Home() {
+  const latest = RELEASES[0];
+
   return (
     <main id="top">
-      <header className="header wrap">
-        <a className="brand" href="#top" aria-label="Sarthi home"><BrandMark/><span>Sarthi</span></a>
-        <nav aria-label="Main navigation"><a href="#features">The launcher</a><a href="#download">Download</a><a href={releases} target="_blank" rel="noreferrer">Release notes</a></nav>
-        <a className="header-link" href="#download">Get the APK <Arrow/></a>
+      <header className="site-header">
+        <div className="wrap nav-inner">
+          <a className="brand" href="#top" aria-label="Sarthi home">
+            <BrandMark />
+            <span>Sarthi</span>
+          </a>
+
+          <nav className="nav-links" aria-label="Primary navigation">
+            <a href="#updates">Releases</a>
+            <a href="#principles">Design</a>
+            <a href="#install">Install</a>
+            <a href={RELEASES_URL} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          </nav>
+
+          <a className="nav-cta" href={latest.file} download>
+            <DownloadIcon />
+            Download APK
+          </a>
+        </div>
       </header>
 
-      <section className="hero wrap">
-        <div className="hero-copy">
-          <p className="eyebrow"><span/> A HOME SCREEN FOR YOUR CAR</p>
-          <h1>Your drive,<br/><em>in view.</em></h1>
-          <p className="hero-text">Maps, music, your car clock and the tools you use most. Together on a calm, made-for-driving Android launcher.</p>
-          <div className="hero-actions"><a className="button primary" href="#download">Download Sarthi <Arrow/></a><a className="quiet-link" href="#features">See what’s inside <span>↓</span></a></div>
-          <p className="hero-note">For aftermarket Android displays · Android 8.0 and newer</p>
+      {/* ─── Hero ─── */}
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div>
+            <p className="kicker">
+              <span className="kicker-dot" />
+              Android Car Launcher · Direct Releases
+            </p>
+            <h1 className="serif-title">
+              A calmer start to <em>every</em> drive.
+            </h1>
+            <p className="lead">
+              A focused, lightweight home screen designed for aftermarket
+              Android car displays. Download verified builds straight onto your
+              head unit and track every update in one place.
+            </p>
+
+            <div className="hero-actions">
+              <a className="btn btn-primary" href={latest.file} download>
+                <DownloadIcon />
+                Download v{latest.version} APK
+              </a>
+              <a className="btn btn-secondary" href="#updates">
+                View updates &amp; changelog
+                <Arrow />
+              </a>
+            </div>
+
+            <div className="hero-meta-line">
+              <span>
+                Latest: <strong>v{latest.version}</strong>
+              </span>
+              <span>
+                Updated: <strong>{latest.date}</strong>
+              </span>
+              <span>
+                Size: <strong>{latest.size}</strong>
+              </span>
+              <span>
+                Requires: <strong>{latest.minAndroid}</strong>
+              </span>
+            </div>
+          </div>
+
+          <GatewayArt />
         </div>
-        <div className="screen-shot">
-          <div className="shot-label"><span>HOME SCREEN</span><span>1024 × 600</span></div>
-          <Image src="/images/sarthi-home-1024.png" alt="Sarthi home screen on an Android car display" width={1024} height={600} priority sizes="(max-width: 900px) 100vw, 58vw"/>
-          <p>Launcher preview · example time and trip values</p>
+      </section>
+
+      {/* ─── Architectural Facts Strip ─── */}
+      <section className="specs" aria-label="Specifications">
+        <div className="wrap specs-grid">
+          <div className="spec-cell">
+            <span className="spec-num">01 / PLATFORM</span>
+            <span className="spec-val">Android 8+</span>
+            <span className="spec-desc">Works across most aftermarket units</span>
+          </div>
+          <div className="spec-cell">
+            <span className="spec-num">02 / FOOTPRINT</span>
+            <span className="spec-val">Under 1 MB</span>
+            <span className="spec-desc">Fast install, gentle on 1 GB RAM</span>
+          </div>
+          <div className="spec-cell">
+            <span className="spec-num">03 / ORIENTATION</span>
+            <span className="spec-val">Landscape</span>
+            <span className="spec-desc">Tuned for 1024 × 600 displays</span>
+          </div>
+          <div className="spec-cell">
+            <span className="spec-num">04 / PRIVACY</span>
+            <span className="spec-val">No account</span>
+            <span className="spec-desc">Direct APK, optional permissions only</span>
+          </div>
         </div>
       </section>
 
-      <section className="facts wrap" aria-label="Sarthi details">
-        <div><span>01</span><b>Android 8+</b><small>Minimum version</small></div>
-        <div><span>02</span><b>Landscape</b><small>Built for car displays</small></div>
-        <div><span>03</span><b>No account</b><small>Use it on the display</small></div>
-        <div><span>04</span><b>Two pages</b><small>Swipe for more tools</small></div>
-      </section>
+      {/* ─── Releases & Updates Ledger ─── */}
+      <section className="releases-section" id="updates">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="kicker kicker-dark">
+                <span className="kicker-dot" />
+                Release Ledger
+              </p>
+              <h2 className="serif-title">
+                Updates &amp; <em>direct</em> downloads.
+              </h2>
+            </div>
+            <p className="lead">
+              Every build is listed with its release date, what changed, file
+              size, SHA-256 fingerprint, and a direct installer link you can
+              open straight from your car&apos;s browser.
+            </p>
+          </div>
 
-      <section className="features wrap" id="features">
-        <div className="section-intro"><p className="eyebrow">MADE FOR THE DRIVE</p><h2>Everything in its place.</h2><p>One clear home screen for the everyday drive, with a second page for the rest.</p></div>
-        <div className="feature-list">{features.map(item=><article className="feature" key={item.n}><span>{item.n}</span><div><h3>{item.title}</h3><p>{item.text}</p></div><Arrow/></article>)}</div>
-      </section>
+          <div className="ledger-bar" aria-hidden="true">
+            <span>Date &amp; Channel</span>
+            <span>Version &amp; Update Notes</span>
+            <span>Installer</span>
+          </div>
 
-      <section className="download wrap" id="download">
-        <div className="download-copy"><p className="eyebrow">CURRENT INSTALLER</p><h2>Sarthi Launcher</h2><p>Download the APK directly to your Android display, or move it over by USB and open it with the file manager.</p><div className="build-badge"><span/> PREVIEW BUILD</div></div>
-        <div className="release-card">
-          <div className="release-top"><div><small>VERSION</small><strong>v{release.version}</strong></div><div><small>BUILD DATE</small><strong>{release.date}</strong></div></div>
-          <div className="release-meta"><span>Android 8.0+</span><i/><span>{release.size}</span><i/><span>APK</span></div>
-          <a className="button download-button" href={release.file} download>Download APK <Arrow/></a>
-          <a className="release-link" href={releases} target="_blank" rel="noreferrer">Release history and future versions <Arrow/></a>
+          {RELEASES.map((rel) => (
+            <article className="release-row" key={rel.tag}>
+              <div className="release-when">
+                <time className="release-date">{rel.date}</time>
+                <span className="release-channel">
+                  <i />
+                  {rel.channel}
+                </span>
+              </div>
+
+              <div className="release-body">
+                <h3>
+                  <span>Sarthi v{rel.version}</span>
+                  <span className="release-tag">{rel.tag}</span>
+                </h3>
+                <p className="release-summary">{rel.summary}</p>
+                <ul className="release-changes">
+                  {rel.changes.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+
+                <div className="release-sha">
+                  <div className="release-sha-text">
+                    <small>SHA-256 Fingerprint (Debug Preview Key)</small>
+                    <code>{rel.sha256}</code>
+                  </div>
+                  <CopyButton value={rel.sha256} label="Copy SHA" />
+                </div>
+              </div>
+
+              <div className="release-action">
+                <a className="dl-btn" href={rel.file} download>
+                  <DownloadIcon />
+                  Download APK
+                </a>
+                <div className="dl-meta">
+                  <span>{rel.size}</span>
+                  <span>{rel.minAndroid}</span>
+                </div>
+                <span className="dl-file">{rel.fileName}</span>
+                <CopyButton value={rel.file} label="Copy link path" />
+              </div>
+            </article>
+          ))}
+
+          <div className="releases-footer">
+            <span>
+              Seamless updates require builds signed with the same Android key.
+            </span>
+            <a href={RELEASES_URL} target="_blank" rel="noreferrer">
+              Full history on GitHub Releases
+              <Arrow />
+            </a>
+          </div>
         </div>
-        <div className="download-footnote"><b>About this build</b><span>This installable preview uses the Android debug signing key. Android only accepts seamless updates signed with the same key. The SHA-256 fingerprint is <code>{release.sha256}</code>.</span></div>
       </section>
 
-      <section className="install wrap" id="install">
-        <div><p className="eyebrow">INSTALL IN MINUTES</p><h2>Put Sarthi on your display.</h2><p>Copy the APK by USB or download it on the head unit. Install it, then choose Sarthi as the default Home app.</p></div>
-        <ol><li><span>1</span><p><b>Open the APK</b>Use the display’s file manager and allow installs from that source.</p></li><li><span>2</span><p><b>Choose Sarthi Home</b>Set it as the default Home app when Android asks.</p></li><li><span>3</span><p><b>Allow only what you need</b>Location, notification access and microphone are optional features.</p></li></ol>
+      {/* ─── Design Principles ─── */}
+      <section className="section" id="principles">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="kicker">
+                <span className="kicker-dot" />
+                Design Philosophy
+              </p>
+              <h2 className="serif-title">
+                Quietly engineered for the <em>road</em>.
+              </h2>
+            </div>
+            <p className="lead">
+              A car display shouldn&apos;t feel like a crowded phone screen.
+              Every widget earns its place with clarity, generous targets, and
+              low memory overhead.
+            </p>
+          </div>
+
+          <div className="caps-grid">
+            {capabilities.map((cap) => (
+              <article className="cap-card" key={cap.n}>
+                <span className="cap-index">{cap.n}</span>
+                <h3>{cap.title}</h3>
+                <p>{cap.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <footer className="footer wrap"><a className="brand" href="#top"><BrandMark/><span>Sarthi</span></a><p>A made-for-driving launcher for aftermarket Android displays.</p><div><a href="#download">Download</a><a href={releases} target="_blank" rel="noreferrer">GitHub releases</a><a href="https://github.com/youknowom/car-os/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">Privacy</a></div></footer>
+      {/* ─── Install Guide ─── */}
+      <section className="section" id="install">
+        <div className="wrap install-layout">
+          <div>
+            <p className="kicker">
+              <span className="kicker-dot" />
+              On Your Head Unit
+            </p>
+            <h2 className="serif-title">
+              Install in <em>three</em> steps.
+            </h2>
+            <p className="lead">
+              Download straight from this page on your car browser, or save the
+              APK to a USB drive and open it via the file manager.
+            </p>
+            <div className="car-tip">
+              <strong>Tip:</strong> All permissions — location for GPS speed and
+              weather, notification access for song names, and microphone for
+              voice — are completely optional.
+            </div>
+          </div>
+
+          <ol className="install-list">
+            <li>
+              <span className="step-badge">01</span>
+              <div>
+                <h3>Download &amp; open the APK</h3>
+                <p>
+                  Tap <strong>Download APK</strong> in the Release Ledger above.
+                  Open the file from your head unit&apos;s downloads folder or
+                  USB drive and allow installation from that source.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span className="step-badge">02</span>
+              <div>
+                <h3>Set Sarthi as your Home app</h3>
+                <p>
+                  Press the Home button on your car display and select{" "}
+                  <strong>Sarthi</strong> as the default launcher so it starts
+                  automatically every time you turn on the ignition.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span className="step-badge">03</span>
+              <div>
+                <h3>Check back here for updates</h3>
+                <p>
+                  Every new build is published at the top of the Release Ledger
+                  with its date, change summary, and direct APK link.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      {/* ─── Footer ─── */}
+      <footer className="site-footer">
+        <div className="wrap footer-inner">
+          <a className="brand" href="#top">
+            <BrandMark />
+            <span>Sarthi</span>
+          </a>
+          <p className="footer-note">
+            Lightweight launcher &amp; direct APK hub for aftermarket Android
+            car displays.
+          </p>
+          <div className="footer-links">
+            <a href="#updates">Releases</a>
+            <a href="#install">Install guide</a>
+            <a href={RELEASES_URL} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href={PRIVACY_URL} target="_blank" rel="noreferrer">
+              Privacy
+            </a>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
