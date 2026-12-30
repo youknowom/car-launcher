@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
-import { DM_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-mono",
@@ -25,14 +17,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sarthi — A calmer start to every drive",
+  title: "Sarthi — Your car display, rebuilt",
   description:
-    "Download Sarthi Launcher for Android car displays. Release history, build dates, changelogs, and direct APK installers.",
+    "A fast, minimal Android car launcher built for 1024×600 head units. Download Sarthi v1.0.0 and the Music companion app directly.",
   applicationName: "Sarthi",
   openGraph: {
-    title: "Sarthi — A calmer start to every drive",
+    title: "Sarthi — Your car display, rebuilt",
     description:
-      "A focused, minimal launcher for aftermarket Android head units with direct APK releases and changelogs.",
+      "Download Sarthi v1.0.0 for aftermarket Android car displays. Tiny footprint, zero clutter, direct APK.",
     type: "website",
   },
 };
@@ -41,10 +33,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" className={`${jakarta.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
