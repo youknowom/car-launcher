@@ -15,21 +15,21 @@ export type Release = {
 };
 
 /**
- * Clean starting ledger: add future builds above the latest entry.
+ * First clean release ledger. Add future builds above v1.0.0.
  * Every release with `available: true` renders a direct APK download link.
  */
 export const RELEASES: Release[] = [
   {
     product: "Sarthi Launcher",
-    version: "1.3.5",
-    tag: "v1.3.5-preview",
+    version: "1.0.0",
+    tag: "v1.0.0",
     date: "30 Dec 2026",
     channel: "Latest Preview",
-    size: "1.08 MiB",
+    size: "1.11 MiB",
     minAndroid: "Android 8.0+",
-    file: "/downloads/Sarthi-1.3.5-preview.apk",
-    fileName: "Sarthi-1.3.5-preview.apk",
-    sha256: "8C4DC66058AF0AA598A01278F4FE425F91DAE40AFCF4CC318FEDE9C39994D137",
+    file: "/downloads/Sarthi-1.0.0.apk",
+    fileName: "Sarthi-1.0.0.apk",
+    sha256: "453D38487CEFF08CE9303DB7A6C74977E1564420EAD388B9AB881B8D4FDF391B",
     summary:
       "First clean release of Sarthi Launcher tailored for 1024×600 landscape Android car head units.",
     changes: [
