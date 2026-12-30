@@ -1,30 +1,23 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Sarthi — Your car display, rebuilt",
+  title: "Sarthi — A calmer way to drive",
   description:
-    "A fast, minimal Android car launcher built for 1024×600 head units. Download Sarthi v1.0.0 and the Music companion app directly.",
+    "A minimal, fast Android launcher built for 1024×600 car displays. Download Sarthi v1.0.0 and view the release history.",
   applicationName: "Sarthi",
   openGraph: {
-    title: "Sarthi — Your car display, rebuilt",
+    title: "Sarthi — A calmer way to drive",
     description:
-      "Download Sarthi v1.0.0 for aftermarket Android car displays. Tiny footprint, zero clutter, direct APK.",
+      "Download Sarthi v1.0.0 directly for your Android car display.",
     type: "website",
   },
 };
@@ -33,7 +26,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${mono.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body>{children}</body>
     </html>
   );

@@ -63,5 +63,5 @@ export const RELEASES: Release[] = [
   },
 ];
 
-export const RELEASES_URL = "https://github.com/youknowom/car-launcher/releases";
+export const RELEASES_URL = "https://github.com/youknowom/car-launcher";
 export const PRIVACY_URL = "https://github.com/youknowom/ios-car-launcher/blob/main/PRIVACY.md";
